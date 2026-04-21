@@ -1,10 +1,10 @@
-﻿
-public class Proga
+﻿public class Proga
 {
+    private Printer printer;
     public Menu activeMenu;
     public StateType state = StateType.main;
     public List<Menu> menus = new List<Menu>();
-    
+
     public void add(Menu m)
     {
         menus.Add(m);
@@ -17,17 +17,11 @@ public class Proga
 
     public void goTo(int index)
     {
-        MenuItem nextMenuItem = activeMenu.items[index];
+        MenuItem nextMenuItem = activeMenu.items[index-1];
         switch (nextMenuItem)
         {
-            case TransferMenuItem t:
-            {
-                
-            }break;
-            case ActionMenuItem a:
-            {
-                
-            }break;
+            case TransferMenuItem t:activeMenu = t.target; 
+                break;
         }
     }
 
@@ -35,4 +29,5 @@ public class Proga
     {
         return state == StateType.exit;
     }
+    
 }
