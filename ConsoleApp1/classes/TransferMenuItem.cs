@@ -1,11 +1,10 @@
 ﻿
-public class TransferMenuItem(string name) : MenuItem(name)
+public class TransferMenuItem : MenuItem
 {
     public Menu target = null;
 
-    public void link(Menu m)
+    public TransferMenuItem(string name, Menu m):base(name)
     {
         target = m;
     }
-    
 }

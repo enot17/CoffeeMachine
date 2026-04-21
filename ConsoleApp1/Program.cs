@@ -17,31 +17,39 @@
 
         Menu mainMenu = new Menu("Главное меню");
         Menu buyMenu = new Menu("Купить напиток");
-
-        TransferMenuItem buyDrinkItem = new TransferMenuItem("Купить напиток");
-        buyDrinkItem.link(buyMenu);
-        mainMenu.add(buyDrinkItem);
-        mainMenu.add(new MenuItem("Добавить ингридиенты"));
-        mainMenu.add(new MenuItem("Забрать деньги"));
-        mainMenu.add(new MenuItem("Почистить"));
-        mainMenu.add(new MenuItem("Остаток"));
+        Menu addIngrids = new Menu("Добавить ингредиенты");
+        
+        mainMenu.add(new TransferMenuItem("Купить напиток",buyMenu));
+        mainMenu.add(new TransferMenuItem("Добавить ингридиенты",addIngrids));
+        mainMenu.add(new ActionMenuItem("Забрать деньги"));
+        mainMenu.add(new ActionMenuItem("Почистить"));
+        mainMenu.add(new ActionMenuItem("Остаток"));
         mainMenu.add(new ExitMenuItem());
 
         for (int i = 0; i < drinks.Length; i++)
         {
             buyMenu.add(new ActionMenuItem(drinks[i].name, buyDrinkAction));
         }
-
-        TransferMenuItem backToMainItem = new TransferMenuItem("Назад");
-        backToMainItem.link(mainMenu);
+        buyMenu.add(new TransferMenuItem("Назад",mainMenu));
         
-        buyMenu.add(backToMainItem);
-
         proga.add(mainMenu);
         proga.add(buyMenu);
+        proga.setActiveMenu();
 
         Input input = new Input();
 
-        proga.go();
+        while (!proga.isOver())
+        {
+            proga.activeMenu.print();
+            Result result = input.get();
+            if (result is Ok)
+            {
+                proga.goTo(((Ok)result).value);
+            }
+            else
+            {
+                result.print();
+            }
+        }
     }
 }

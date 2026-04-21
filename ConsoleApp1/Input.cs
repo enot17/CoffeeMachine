@@ -1,16 +1,14 @@
 ﻿public class Input
 {
-    public int number;
-    
-    public void get()
+    public Result get()
     {
+        int number;
         Console.Write("> ");
         bool okParse = int.TryParse(Console.ReadLine(), out number);
-        if (!okParse)
+        if (okParse)
         {
-            number = -1;
+            return new Ok(number);
         }
+        return new Error("Не правильный ввод");
     }
-
-    public bool isOk() => number != -1;
 }

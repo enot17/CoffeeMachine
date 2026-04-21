@@ -24,12 +24,12 @@
             }
             else
             {
-                return new Result("Не хватает ингредиентов");
+                return new Error("Не хватает ингредиентов");
             }
         }
         else
         {
-            return new Result("Нужна очистка");
+            return new Error("Нужна очистка");
         }
     }
 
