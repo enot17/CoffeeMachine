@@ -11,12 +11,7 @@
         name = n;
     }
 
-    public virtual Result execute()
-    {
-        return new Result();
-    }
-
-    public virtual string print()
+    public string print()
     {
         return name;
     }

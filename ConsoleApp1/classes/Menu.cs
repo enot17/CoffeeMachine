@@ -8,12 +8,6 @@
         name = n;
     }
 
-    public void link(int index, Menu m)
-    {
-        TransferMenuItem tmi = items[index] as TransferMenuItem;
-        tmi.target = m;
-    }
-
     public void add(MenuItem mi)
     {
         items.Add(mi);

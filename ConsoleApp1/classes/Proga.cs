@@ -9,7 +9,7 @@
     {
         menus.Add(m);
     }
-
+    
     public void setActiveMenu()
     {
         activeMenu = menus[0];
@@ -18,11 +18,6 @@
     public void goTo(int index)
     {
         MenuItem nextMenuItem = activeMenu.items[index-1];
-        switch (nextMenuItem)
-        {
-            case TransferMenuItem t:activeMenu = t.target; 
-                break;
-        }
     }
 
     public bool isOver()

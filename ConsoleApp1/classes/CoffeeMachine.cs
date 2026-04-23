@@ -10,7 +10,7 @@
     
     public Result buyDrink(Drink d)
     {
-        if (isNeedCleaning())
+        if (!isNeedCleaning())
         {
             if (isEnoughIngredient(d))
             {
@@ -53,7 +53,7 @@
 
     public void clean() => useCount = 0;
 
-    public void getMoney() => money = 0;
+    public void takeMoney() => money = 0;
 
     public string printIngredients()
     {
